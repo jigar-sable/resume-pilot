@@ -68,15 +68,15 @@ export function RoastTab({ resumeText }: RoastTabProps) {
 
         {roast && (
           <div className="pt-4">
-            <Card className="bg-destructive/10 border-destructive">
+            <Card className="bg-orange-50 border-orange-200 dark:bg-orange-950 dark:border-orange-800">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-destructive">
+                <CardTitle className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
                   <Flame />
                   The Roast
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-destructive-foreground/90 italic">{roast}</p>
+                <p className="text-lg text-orange-900 dark:text-orange-200 italic leading-relaxed">{roast}</p>
               </CardContent>
             </Card>
           </div>

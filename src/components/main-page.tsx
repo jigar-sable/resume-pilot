@@ -6,25 +6,25 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
-import { Flame, LayoutTemplate, Lightbulb, ScanLine, Upload, FileText, FileCheck } from 'lucide-react';
-import { SuggestionTab } from '@/components/features/suggestion-tab';
+import { Flame, LayoutTemplate, ScanLine, Upload, FileText, FileCheck, MessageSquareQuote, Newspaper } from 'lucide-react';
 import { AtsScoreTab } from '@/components/features/ats-score-tab';
 import { TemplatesTab } from '@/components/features/templates-tab';
 import { RoastTab } from '@/components/features/roast-tab';
 import { AtsReadabilityTab } from '@/components/features/ats-readability-tab';
 import { toast } from '@/hooks/use-toast';
 import type * as PdfJs from 'pdfjs-dist';
+import { ResumeCritiqueTab } from './features/resume-critique-tab';
+import { CoverLetterTab } from './features/cover-letter-tab';
 
 export function MainPage() {
   const [resumeText, setResumeText] = useState('');
+  const [pdfFile, setPdfFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const pdfjsRef = useRef<typeof PdfJs | null>(null);
 
   useEffect(() => {
-    // Dynamically import pdfjs-dist only on the client side
     import('pdfjs-dist').then(pdfjs => {
       pdfjsRef.current = pdfjs;
-      // Required for pdf.js to work
       pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
     });
   }, []);
@@ -32,6 +32,7 @@ export function MainPage() {
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file && pdfjsRef.current) {
+      setPdfFile(file);
       const pdfjs = pdfjsRef.current;
       try {
         if (file.type === 'application/pdf') {
@@ -55,6 +56,7 @@ export function MainPage() {
           };
           reader.readAsArrayBuffer(file);
         } else {
+          setPdfFile(null);
           const reader = new FileReader();
           reader.onload = (e) => {
             const text = e.target?.result as string;
@@ -67,7 +69,6 @@ export function MainPage() {
         toast({ title: 'Error', description: 'Failed to process the file.', variant: 'destructive' });
       }
     }
-    // Reset file input to allow re-uploading the same file
     if(fileInputRef.current) {
         fileInputRef.current.value = '';
     }
@@ -109,7 +110,10 @@ export function MainPage() {
                   placeholder="Paste your resume here..."
                   className="min-h-[300px] resize-y text-sm"
                   value={resumeText}
-                  onChange={(e) => setResumeText(e.target.value)}
+                  onChange={(e) => {
+                    setResumeText(e.target.value);
+                    setPdfFile(null);
+                  }}
                 />
                 <div className="flex justify-end">
                   <input
@@ -128,10 +132,13 @@ export function MainPage() {
             </CardContent>
           </Card>
 
-          <Tabs defaultValue="suggestion" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 md:grid-cols-5">
-              <TabsTrigger value="suggestion">
-                <Lightbulb className="mr-2 h-4 w-4" /> Suggestions
+          <Tabs defaultValue="critique" className="w-full">
+            <TabsList className="grid w-full grid-cols-3 md:grid-cols-6">
+              <TabsTrigger value="critique">
+                <MessageSquareQuote className="mr-2 h-4 w-4" /> Critique
+              </TabsTrigger>
+              <TabsTrigger value="cover-letter">
+                <Newspaper className="mr-2 h-4 w-4" /> Cover Letter
               </TabsTrigger>
                <TabsTrigger value="readability">
                 <FileCheck className="mr-2 h-4 w-4" /> Readability
@@ -146,8 +153,11 @@ export function MainPage() {
                 <Flame className="mr-2 h-4 w-4" /> Roast
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="suggestion" className="mt-6">
-              <SuggestionTab resumeText={resumeText} />
+            <TabsContent value="critique" className="mt-6">
+              <ResumeCritiqueTab resumeText={resumeText} pdfFile={pdfFile} />
+            </TabsContent>
+            <TabsContent value="cover-letter" className="mt-6">
+                <CoverLetterTab resumeText={resumeText} />
             </TabsContent>
             <TabsContent value="readability" className="mt-6">
               <AtsReadabilityTab resumeText={resumeText} />
