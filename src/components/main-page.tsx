@@ -6,9 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
-import { Flame, LayoutTemplate, ScanLine, Upload, FileText, FileCheck, MessageSquareQuote, Newspaper } from 'lucide-react';
+import { Flame, ScanLine, Upload, FileText, FileCheck, MessageSquareQuote, Newspaper } from 'lucide-react';
 import { AtsScoreTab } from '@/components/features/ats-score-tab';
-import { TemplatesTab } from '@/components/features/templates-tab';
 import { RoastTab } from '@/components/features/roast-tab';
 import { AtsReadabilityTab } from '@/components/features/ats-readability-tab';
 import { toast } from '@/hooks/use-toast';
@@ -133,7 +132,7 @@ export function MainPage() {
           </Card>
 
           <Tabs defaultValue="critique" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 md:grid-cols-6">
+            <TabsList className="grid w-full grid-cols-3 md:grid-cols-5">
               <TabsTrigger value="critique">
                 <MessageSquareQuote className="mr-2 h-4 w-4" /> Critique
               </TabsTrigger>
@@ -145,9 +144,6 @@ export function MainPage() {
               </TabsTrigger>
               <TabsTrigger value="ats">
                 <ScanLine className="mr-2 h-4 w-4" /> ATS Score
-              </TabsTrigger>
-              <TabsTrigger value="templates">
-                <LayoutTemplate className="mr-2 h-4 w-4" /> Templates
               </TabsTrigger>
               <TabsTrigger value="roast">
                 <Flame className="mr-2 h-4 w-4" /> Roast
@@ -164,9 +160,6 @@ export function MainPage() {
             </TabsContent>
             <TabsContent value="ats" className="mt-6">
               <AtsScoreTab resumeText={resumeText} />
-            </TabsContent>
-            <TabsContent value="templates" className="mt-6">
-              <TemplatesTab />
             </TabsContent>
             <TabsContent value="roast" className="mt-6">
               <RoastTab resumeText={resumeText} />
