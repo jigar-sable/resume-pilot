@@ -81,11 +81,11 @@ export function AtsReadabilityTab({ resumeText }: AtsReadabilityTabProps) {
               <p className="mt-2 text-sm text-muted-foreground">This score estimates how well an automated system can read and understand your resume.</p>
             </div>
             
-            <Alert>
-              <Terminal className="h-4 w-4" />
-              <AlertTitle>AI Suggestions</AlertTitle>
-              <AlertDescription>
-                {analysis.suggestions}
+            <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950 dark:border-blue-800">
+              <Terminal className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <AlertTitle className="text-blue-800 dark:text-blue-300">AI Suggestions</AlertTitle>
+              <AlertDescription className="text-blue-900 dark:text-blue-200 prose prose-sm dark:prose-invert">
+                <div dangerouslySetInnerHTML={{ __html: analysis.suggestions.replace(/\n/g, '<br />') }} />
               </AlertDescription>
             </Alert>
           </div>

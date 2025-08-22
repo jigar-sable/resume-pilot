@@ -18,7 +18,7 @@ const ResumeRoastInputSchema = z.object({
 export type ResumeRoastInput = z.infer<typeof ResumeRoastInputSchema>;
 
 const ResumeRoastOutputSchema = z.object({
-  roast: z.string().describe('A humorous critique of the resume.'),
+  roast: z.string().describe('A humorous critique of the resume, including emojis.'),
 });
 export type ResumeRoastOutput = z.infer<typeof ResumeRoastOutputSchema>;
 
@@ -30,7 +30,7 @@ const prompt = ai.definePrompt({
   name: 'resumeRoastPrompt',
   input: {schema: ResumeRoastInputSchema},
   output: {schema: ResumeRoastOutputSchema},
-  prompt: `You are a professional resume critic with a sense of humor. Your job is to roast the provided resume in a light-hearted and funny way, highlighting areas for improvement with witty remarks and playful jabs. Do not provide constructive criticism, focus only on roasting the resume.
+  prompt: `You are a professional resume critic with a great sense of humor. Your job is to roast the provided resume in a light-hearted and funny way, highlighting areas for improvement with witty remarks and playful jabs. Sprinkle in some relevant emojis to make the roast even more entertaining. Do not provide constructive criticism; focus only on roasting the resume.
 
 Resume:
 {{{resumeText}}}`,

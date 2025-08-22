@@ -8,28 +8,28 @@ const templates = [
   {
     name: 'Modern Deedy',
     description: 'A clean, modern, one-column resume template perfect for professionals in any field. Easy to read and customize.',
-    imageUrl: 'https://placehold.co/600x776.png',
+    imageUrl: 'https://i.ibb.co/tYHk1k2/deedy-resume-template.png',
     overleafUrl: 'https://www.overleaf.com/latex/templates/deedy-resume/bjvdpzfjwsvn',
     aiHint: 'resume modern'
   },
   {
     name: 'Awesome CV',
     description: 'A popular choice for academics and researchers. This template is highly structured and can accommodate extensive publications.',
-    imageUrl: 'https://placehold.co/600x776.png',
+    imageUrl: 'https://i.ibb.co/SNsL8hC/awesome-cv-template.png',
     overleafUrl: 'https://www.overleaf.com/latex/templates/awesome-cv/dfhdnnhwdevr',
     aiHint: 'resume academic'
   },
   {
     name: 'AltaCV',
     description: 'A beautiful and minimalist curriculum vitae template that is perfect for showcasing your skills and experience in a stylish way.',
-    imageUrl: 'https://placehold.co/600x776.png',
+    imageUrl: 'https://i.ibb.co/3sYG3S2/alta-cv-template.png',
     overleafUrl: 'https://www.overleaf.com/latex/templates/altacv/vpxwfdggrcws',
     aiHint: 'resume minimalist'
   },
   {
     name: 'Twenty Seconds',
     description: 'Designed to be scannable in under 20 seconds. This template uses a two-column layout to pack a lot of information neatly.',
-    imageUrl: 'https://placehold.co/600x776.png',
+    imageUrl: 'https://i.ibb.co/k2h4zXn/twenty-seconds-resume-template.png',
     overleafUrl: 'https://www.overleaf.com/latex/templates/twenty-seconds-resume-cv/prnptwctkghp',
     aiHint: 'resume scannable'
   },

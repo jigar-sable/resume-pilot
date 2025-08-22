@@ -72,11 +72,11 @@ export function RoastTab({ resumeText }: RoastTabProps) {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
                   <Flame />
-                  The Roast
+                  The Roast is Served!
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-lg text-orange-900 dark:text-orange-200 italic leading-relaxed">{roast}</p>
+                <p className="text-lg text-orange-900 dark:text-orange-200 italic leading-relaxed whitespace-pre-wrap">{roast}</p>
               </CardContent>
             </Card>
           </div>
