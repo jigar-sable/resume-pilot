@@ -24,10 +24,18 @@ export function AtsScoreTab({ resumeText }: AtsScoreTabProps) {
   const { toast } = useToast();
 
   const handleAnalyze = async () => {
-    if (!resumeText.trim() || !jobDescription.trim()) {
+    if (!resumeText.trim()) {
+       toast({
+        title: 'Resume is empty',
+        description: 'Please provide your resume before analyzing.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    if(!jobDescription.trim()) {
       toast({
-        title: 'Missing information',
-        description: 'Please provide both your resume and the job description.',
+        title: 'Job description is empty',
+        description: 'Please provide the job description to analyze against.',
         variant: 'destructive',
       });
       return;
@@ -68,7 +76,7 @@ export function AtsScoreTab({ resumeText }: AtsScoreTabProps) {
             onChange={(e) => setJobDescription(e.target.value)}
           />
         </div>
-        <Button onClick={handleAnalyze} disabled={isLoading}>
+        <Button onClick={handleAnalyze} disabled={isLoading || !resumeText || !jobDescription}>
           {isLoading ? 'Analyzing...' : 'Analyze ATS Score'}
         </Button>
 
@@ -110,7 +118,7 @@ export function AtsScoreTab({ resumeText }: AtsScoreTabProps) {
               <Terminal className="h-4 w-4" />
               <AlertTitle>AI Suggestions</AlertTitle>
               <AlertDescription>
-                {analysis.suggestions}
+                <pre className="whitespace-pre-wrap font-sans">{analysis.suggestions}</pre>
               </AlertDescription>
             </Alert>
           </div>

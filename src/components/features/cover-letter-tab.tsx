@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -20,10 +21,18 @@ export function CoverLetterTab({ resumeText }: CoverLetterTabProps) {
   const { toast } = useToast();
 
   const handleGenerate = async () => {
-    if (!resumeText.trim() || !jobDescription.trim()) {
+    if (!resumeText.trim()) {
       toast({
-        title: 'Missing information',
-        description: 'Please provide both your resume and the job description.',
+        title: 'Resume is empty',
+        description: 'Please provide your resume before generating a cover letter.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    if (!jobDescription.trim()) {
+      toast({
+        title: 'Job description is empty',
+        description: 'Please provide the job description to generate a cover letter.',
         variant: 'destructive',
       });
       return;
@@ -74,7 +83,7 @@ export function CoverLetterTab({ resumeText }: CoverLetterTabProps) {
             onChange={(e) => setJobDescription(e.target.value)}
           />
         </div>
-        <Button onClick={handleGenerate} disabled={isLoading}>
+        <Button onClick={handleGenerate} disabled={isLoading || !resumeText || !jobDescription}>
           <Newspaper className="mr-2 h-4 w-4" />
           {isLoading ? 'Generating...' : 'Generate Cover Letter'}
         </Button>
@@ -101,6 +110,7 @@ export function CoverLetterTab({ resumeText }: CoverLetterTabProps) {
                                     size="icon"
                                     className="absolute top-2 right-2 h-7 w-7"
                                     onClick={handleCopy}
+                                    disabled={!coverLetter}
                                 >
                                     <ClipboardCopy className="h-4 w-4" />
                                 </Button>

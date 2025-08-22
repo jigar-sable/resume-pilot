@@ -85,7 +85,7 @@ export function AtsReadabilityTab({ resumeText }: AtsReadabilityTabProps) {
               <Terminal className="h-4 w-4 text-blue-600 dark:text-blue-400" />
               <AlertTitle className="text-blue-800 dark:text-blue-300">AI Suggestions</AlertTitle>
               <AlertDescription className="text-blue-900 dark:text-blue-200 prose prose-sm dark:prose-invert">
-                <div dangerouslySetInnerHTML={{ __html: analysis.suggestions.replace(/\n/g, '<br />') }} />
+                <pre className="whitespace-pre-wrap font-sans">{analysis.suggestions}</pre>
               </AlertDescription>
             </Alert>
           </div>

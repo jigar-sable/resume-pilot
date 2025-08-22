@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -23,7 +24,7 @@ export function ResumeCritiqueTab({ resumeText, pdfFile }: ResumeCritiqueTabProp
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    import('pdfjs-dist').then(pdfjs => {
+    import('pdfjs-dist/build/pdf').then(pdfjs => {
       pdfjsRef.current = pdfjs;
       pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
     });
@@ -105,7 +106,7 @@ export function ResumeCritiqueTab({ resumeText, pdfFile }: ResumeCritiqueTabProp
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        <Button onClick={handleGetCritique} disabled={isLoading}>
+        <Button onClick={handleGetCritique} disabled={isLoading || !resumeText}>
           <MessageSquareQuote className="mr-2 h-4 w-4" />
           {isLoading ? 'Analyzing...' : 'Critique My Resume'}
         </Button>
