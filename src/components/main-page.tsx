@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef, type ChangeEvent } from 'react';
+import { useState, useRef, type ChangeEvent, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -13,18 +13,26 @@ import { TemplatesTab } from '@/components/features/templates-tab';
 import { RoastTab } from '@/components/features/roast-tab';
 import { AtsReadabilityTab } from '@/components/features/ats-readability-tab';
 import { toast } from '@/hooks/use-toast';
-import * as pdfjs from 'pdfjs-dist';
-
-// Required for pdf.js to work
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+import type * as PdfJs from 'pdfjs-dist';
 
 export function MainPage() {
   const [resumeText, setResumeText] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const pdfjsRef = useRef<typeof PdfJs | null>(null);
+
+  useEffect(() => {
+    // Dynamically import pdfjs-dist only on the client side
+    import('pdfjs-dist').then(pdfjs => {
+      pdfjsRef.current = pdfjs;
+      // Required for pdf.js to work
+      pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+    });
+  }, []);
 
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) {
+    if (file && pdfjsRef.current) {
+      const pdfjs = pdfjsRef.current;
       try {
         if (file.type === 'application/pdf') {
           const reader = new FileReader();
