@@ -6,25 +6,58 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
-import { Flame, LayoutTemplate, Lightbulb, ScanLine, Upload, FileText } from 'lucide-react';
+import { Flame, LayoutTemplate, Lightbulb, ScanLine, Upload, FileText, FileCheck } from 'lucide-react';
 import { SuggestionTab } from '@/components/features/suggestion-tab';
 import { AtsScoreTab } from '@/components/features/ats-score-tab';
 import { TemplatesTab } from '@/components/features/templates-tab';
 import { RoastTab } from '@/components/features/roast-tab';
+import { AtsReadabilityTab } from '@/components/features/ats-readability-tab';
+import { toast } from '@/hooks/use-toast';
+import * as pdfjs from 'pdfjs-dist';
+
+// Required for pdf.js to work
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 export function MainPage() {
   const [resumeText, setResumeText] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const text = e.target?.result as string;
-        setResumeText(text);
-      };
-      reader.readAsText(file);
+      try {
+        if (file.type === 'application/pdf') {
+          const reader = new FileReader();
+          reader.onload = async (e) => {
+            try {
+              const typedArray = new Uint8Array(e.target?.result as ArrayBuffer);
+              const pdf = await pdfjs.getDocument(typedArray).promise;
+              let text = '';
+              for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const textContent = await page.getTextContent();
+                text += textContent.items.map(item => (item as any).str).join(' ');
+              }
+              setResumeText(text);
+              toast({ title: 'Success', description: 'PDF parsed successfully.' });
+            } catch (pdfError) {
+              console.error('Error parsing PDF:', pdfError);
+              toast({ title: 'Error', description: 'Could not parse the PDF file.', variant: 'destructive' });
+            }
+          };
+          reader.readAsArrayBuffer(file);
+        } else {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const text = e.target?.result as string;
+            setResumeText(text);
+          };
+          reader.readAsText(file);
+        }
+      } catch (error) {
+        console.error('Error processing file:', error);
+        toast({ title: 'Error', description: 'Failed to process the file.', variant: 'destructive' });
+      }
     }
     // Reset file input to allow re-uploading the same file
     if(fileInputRef.current) {
@@ -59,7 +92,7 @@ export function MainPage() {
             <CardHeader>
               <CardTitle>Your Resume</CardTitle>
               <CardDescription>
-                Paste your resume content below or upload a .txt file to get started.
+                Paste your resume content below or upload a .txt or .pdf file to get started.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -76,11 +109,11 @@ export function MainPage() {
                     ref={fileInputRef}
                     onChange={handleFileChange}
                     className="hidden"
-                    accept=".txt"
+                    accept=".txt,.pdf"
                   />
                   <Button onClick={handleUploadClick}>
                     <Upload className="mr-2 h-4 w-4" />
-                    Upload .txt File
+                    Upload File
                   </Button>
                 </div>
               </div>
@@ -88,9 +121,12 @@ export function MainPage() {
           </Card>
 
           <Tabs defaultValue="suggestion" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+            <TabsList className="grid w-full grid-cols-2 md:grid-cols-5">
               <TabsTrigger value="suggestion">
                 <Lightbulb className="mr-2 h-4 w-4" /> Suggestions
+              </TabsTrigger>
+               <TabsTrigger value="readability">
+                <FileCheck className="mr-2 h-4 w-4" /> Readability
               </TabsTrigger>
               <TabsTrigger value="ats">
                 <ScanLine className="mr-2 h-4 w-4" /> ATS Score
@@ -104,6 +140,9 @@ export function MainPage() {
             </TabsList>
             <TabsContent value="suggestion" className="mt-6">
               <SuggestionTab resumeText={resumeText} />
+            </TabsContent>
+            <TabsContent value="readability" className="mt-6">
+              <AtsReadabilityTab resumeText={resumeText} />
             </TabsContent>
             <TabsContent value="ats" className="mt-6">
               <AtsScoreTab resumeText={resumeText} />
